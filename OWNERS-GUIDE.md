@@ -43,13 +43,9 @@ hours: {
 Just replace the text in quotes after each day. To close on a day, change it to `"Closed"`.
 
 ### Add or edit a service
-Find `services:`. Each service looks like this:
-```
-{ icon: "wrench", name: "Scheduled Maintenance", description: "Regular tune-ups and inspections to keep your vehicle running right." },
-```
-To **edit** one, change the text in the `name` and `description` quotes. To **add** one, copy an entire line (including the `{` and `},` at the start and end) and paste it right below, then change the words inside the quotes.
+Your list of services now lives entirely on the **All Services** page (`services.html`), not on the home page — see "The All Services page" section below for how to edit it. The home page's job is just to introduce your business and get people to that page or the appointment form.
 
-The `icon` field picks a small picture from a built-in set — leave it as one of these words: `activity`, `disc`, `settings`, `wrench`, `car`, `map-pin`, `shield-check`, `badge`, `clipboard`, `calendar-check`, or `search`. If you're not sure which one to use, `wrench` is a safe default.
+The `icon` field (used on `services.html` and elsewhere on the site) picks a small picture from a built-in set — leave it as one of these words: `activity`, `disc`, `settings`, `wrench`, `car`, `map-pin`, `shield-check`, `badge`, `clipboard`, `calendar-check`, or `search`. If you're not sure which one to use, `wrench` is a safe default.
 
 ### Edit your "Our Story" section
 Find `aboutHeading`, `aboutText`, and `aboutImage` near the top of CONFIG. Change the heading or story text between the quotes, or swap `aboutImage` to a different filename in `/images` the same way you'd swap a gallery photo.
@@ -115,6 +111,15 @@ The "Request an Appointment" form works right out of the box: every submission i
 - The email arrives formatted as a simple table with the visitor's name, phone, email, vehicle, service needed, date, and message, and you can hit "Reply" on it to respond directly to the visitor.
 
 **Optional, for later:** if you'd rather also keep a running spreadsheet of every request (in addition to the email), see **SETUP-GOOGLE-SHEET.md** in this same folder. It's a one-time, ~5 minute setup and isn't required — the form works fine without it.
+
+### The "All Services" page
+Your website is now two files: **`index.html`** (the main page) and **`services.html`** (a full list of every bookable service — tapping any service on that page jumps straight to the appointment form with that service already selected).
+
+- To edit a service, open `services.html` and find `services:` inside its own CONFIG section near the top — change the `description` text the same way you'd edit anything else in quotes.
+- **Important:** each service's `name` must exactly match one of the entries in `index.html`'s `serviceOptions` list (used by the appointment form's dropdown). If you rename a service in one file, rename it to match in the other — otherwise that service's "Book This Service" button won't pre-select correctly (it'll still work, it just won't come in pre-selected).
+- To add a photo to a service, put the file in `/images` and set that service's `image` to the filename, e.g. `image: "images/oil-change.jpg"`. Leave `image: ""` for the "PHOTO: ..." placeholder.
+- `services.html` has its own copy of your business name, phone, address, and WhatsApp number at the top of its CONFIG (separate from `index.html`'s, since it's a separate file). **If you ever change your phone number, hours, or WhatsApp number, update it in both files** — there's a comment in `services.html` reminding you of this.
+- Getting it back online works the same way as `index.html` — just make sure you upload both `index.html` AND `services.html` (and the `images` folder) together; the pages link to each other by filename.
 
 ### One thing to set once you have a web address
 Near the very top of `index.html` (just below the `<title>` line) there are two lines that say `PASTE_YOUR_LIVE_WEBSITE_URL_HERE`. Once your site has a real address (like `https://theautomotivehealer.com/`), replace both with that address. This helps Google understand your site has one official home, especially useful if it's ever briefly reachable at more than one address.

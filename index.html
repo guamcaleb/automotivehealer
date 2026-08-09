@@ -457,17 +457,6 @@ const CONFIG = {
   rating: "5.0",
   reviewCount: "20",
 
-  // ---- SERVICES ----
-  // Copy a line and paste it below to add another service.
-  services: [
-    { icon: "activity", name: "Advanced Diagnostics", description: "Using modern diagnostic equipment, we accurately pinpoint engine, transmission, and electrical issues before we touch a single bolt." },
-    { icon: "disc", name: "Brake & Suspension", description: "Brake repairs, fluid flushes, and suspension work for a safe, smooth, and controlled ride." },
-    { icon: "settings", name: "Engine & Transmission", description: "From oil changes and tune-ups to complex engine and transmission repairs, handled with meticulous care." },
-    { icon: "wrench", name: "Scheduled Maintenance", description: "Regular tune-ups and inspections to keep your vehicle running right and catch small problems early." },
-    { icon: "car", name: "Paintless Dent Repair", description: "Ding King-certified dent removal that protects your factory paint." },
-    { icon: "map-pin", name: "Mobile & Emergency Service", description: "Ray comes to you for select diagnostics and emergencies, day or night." },
-  ],
-
   // ---- ABOUT / OUR STORY ----
   aboutEyebrow: "Our Story",
   aboutHeading: "Meet Ray & Mitz",
@@ -605,7 +594,7 @@ const CONFIG = {
     </a>
     <nav class="main-nav">
       <ul>
-        <li><a href="#services">Services</a></li>
+        <li><a href="services.html">Services</a></li>
         <li><a href="#qualifications">Qualifications</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#reviews">Reviews</a></li>
@@ -629,7 +618,7 @@ const CONFIG = {
   </div>
   <div id="mobileMenu">
     <div class="container">
-      <a href="#services">Services</a>
+      <a href="services.html">Services</a>
       <a href="#qualifications">Qualifications</a>
       <a href="#gallery">Gallery</a>
       <a href="#reviews">Reviews</a>
@@ -661,7 +650,7 @@ const CONFIG = {
           Schedule Appointment
           <svg class="icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-        <a class="btn btn-outline" href="#services">View Our Services</a>
+        <a class="btn btn-outline" href="services.html">View Our Services</a>
       </div>
       <div class="hero-trust">
         <div class="hero-trust-item">
@@ -694,14 +683,31 @@ const CONFIG = {
   </div>
 </section>
 
-<section id="services" class="bg-slate">
+<section id="reviews">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Our Expertise</span>
-      <h2>Complete Care for Your Vehicle</h2>
-      <p>From routine maintenance to complex diagnostics, we provide precise solutions to keep you on the road safely.</p>
+      <span class="eyebrow">Client Testimonials</span>
+      <h2>Trusted by Drivers Like You</h2>
+      <p id="reviewsSummary"></p>
     </div>
-    <div class="services-grid" id="servicesGrid"></div>
+    <div class="reviews-carousel reveal">
+      <div class="reviews-viewport">
+        <div class="reviews-track" id="reviewsGrid"></div>
+      </div>
+      <div class="carousel-controls" id="reviewControls">
+        <button class="carousel-arrow" id="reviewPrev" aria-label="Previous review" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="carousel-dots" id="reviewDots"></div>
+        <button class="carousel-arrow" id="reviewNext" aria-label="Next review" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="sr-only" aria-live="polite" id="reviewAnnouncer"></div>
+    </div>
+    <div class="reviews-cta reveal">
+      <a class="btn btn-outline" id="reviewsCtaBtn" href="#" target="_blank" rel="noopener">See Our Reviews on Google</a>
+    </div>
   </div>
 </section>
 
@@ -747,34 +753,6 @@ const CONFIG = {
       <p>We take pride in every vehicle we heal. See the attention to detail and quality that defines our work.</p>
     </div>
     <div class="gallery-grid" id="galleryGrid"></div>
-  </div>
-</section>
-
-<section id="reviews">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Client Testimonials</span>
-      <h2>Trusted by Drivers Like You</h2>
-      <p id="reviewsSummary"></p>
-    </div>
-    <div class="reviews-carousel reveal">
-      <div class="reviews-viewport">
-        <div class="reviews-track" id="reviewsGrid"></div>
-      </div>
-      <div class="carousel-controls" id="reviewControls">
-        <button class="carousel-arrow" id="reviewPrev" aria-label="Previous review" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="carousel-dots" id="reviewDots"></div>
-        <button class="carousel-arrow" id="reviewNext" aria-label="Next review" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-      <div class="sr-only" aria-live="polite" id="reviewAnnouncer"></div>
-    </div>
-    <div class="reviews-cta reveal">
-      <a class="btn btn-outline" id="reviewsCtaBtn" href="#" target="_blank" rel="noopener">See Our Reviews on Google</a>
-    </div>
   </div>
 </section>
 
@@ -922,9 +900,10 @@ const CONFIG = {
       <div>
         <h4>Services</h4>
         <ul class="footer-links">
-          <li><a href="#services">Diagnostics</a></li>
-          <li><a href="#services">Brake Repair</a></li>
-          <li><a href="#services">Engine Service</a></li>
+          <li><a href="services.html">All Services &amp; Booking</a></li>
+          <li><a href="services.html#svc-auto-repair-diagnostics">Diagnostics</a></li>
+          <li><a href="services.html#svc-scheduled-maintenance">Maintenance</a></li>
+          <li><a href="services.html#svc-dent-repair">Dent Repair</a></li>
           <li><a href="#gallery">Our Work</a></li>
         </ul>
       </div>
@@ -1074,20 +1053,6 @@ const CONFIG = {
     var starsFull = Math.round(parseFloat(C.rating) || 5);
     setText("heroStars", Array(Math.min(starsFull,5)).fill(starSvg()).join(""));
     setText("heroRatingText", C.rating + "-Star Rated" + (C.reviewCount ? (" (" + C.reviewCount + ")") : ""));
-  }
-
-  // ---- Services ----
-  var servicesGrid = document.getElementById("servicesGrid");
-  if(C.services && C.services.length){
-    servicesGrid.innerHTML = C.services.map(function(s){
-      return '<div class="service-card">' +
-        '<div class="service-icon-wrap">' + iconSvg(s.icon) + '</div>' +
-        '<h3>' + esc(s.name) + '</h3>' +
-        '<p>' + esc(s.description) + '</p>' +
-      '</div>';
-    }).join("");
-  } else {
-    document.getElementById("services").classList.add("hide");
   }
 
   // ---- About / Story ----
@@ -1360,6 +1325,16 @@ const CONFIG = {
       return '<option value="' + esc(o) + '">' + esc(o) + '</option>';
     }).join("");
   }
+  // Pre-select a service when arriving from a "Book This Service" link on
+  // services.html (e.g. index.html?service=Oil%20Change#contact). If the value
+  // doesn't match an option exactly, the dropdown just keeps its default.
+  try {
+    var preselectService = new URLSearchParams(window.location.search).get("service");
+    if(preselectService && serviceSelect){
+      var hasMatch = Array.prototype.some.call(serviceSelect.options, function(o){ return o.value === preselectService; });
+      if(hasMatch){ serviceSelect.value = preselectService; }
+    }
+  } catch(e){}
   var form = document.getElementById("schedulerForm");
   var status = document.getElementById("formStatus");
   var submitBtn = document.getElementById("submitBtn");
