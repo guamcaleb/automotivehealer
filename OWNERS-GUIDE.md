@@ -72,14 +72,14 @@ Find `faqs:`. Each question looks like this:
 Copy a line, paste it below, and swap in your own question and answer. The first question shows open by default — the rest are collapsed until a visitor taps them.
 
 ### Change your WhatsApp number
-Find `whatsappNumber: "16716877597"`. It must be digits only — country code first (1 for the US/Guam), then the 10-digit number, no spaces, dashes, or plus sign. `whatsappMessage` is the pre-filled text a visitor sees when they tap the WhatsApp button.
+Find `whatsappNumber: "16716877597"`. It must be digits only — country code first (1 for the US/Guam), then the 10-digit number, no spaces, dashes, or plus sign. `whatsappMessage` is the pre-filled text a visitor sees when they tap the WhatsApp button. This same number powers the WhatsApp button in the page header, the green button in the sticky bar at the bottom of the screen on mobile, the mobile menu, and the Contact section — change it once here and all four update.
 
 ### Add or edit a review
 Find `reviews:`. Each review looks like:
 ```
 { quote: "Hands down the best car service we've ever experienced...", name: "Andrew B." },
 ```
-Copy a line, paste it below, and swap in the new quote and name (first name + last initial is standard for privacy).
+Copy a line, paste it below, and swap in the new quote and name (first name + last initial is standard for privacy). Reviews display as a rotating carousel — visitors can also click the arrows or dots below it to browse manually. Add as many as you like; the carousel handles any number automatically.
 
 ### Swap a photo
 1. Put your new photo file inside the `images` folder (next to `index.html`).

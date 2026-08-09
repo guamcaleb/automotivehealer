@@ -116,22 +116,27 @@
   header{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--slate-200);}
   .header-inner{display:flex;align-items:center;justify-content:space-between;height:88px;}
   .brand{display:flex;align-items:center;gap:12px;font-family:'Outfit',sans-serif;font-weight:700;font-size:19px;color:var(--navy);min-width:0;}
-  .brand img{height:42px;width:42px;object-fit:contain;border-radius:50%;flex-shrink:0;}
+  .brand img{height:60px;width:60px;object-fit:contain;border-radius:50%;flex-shrink:0;}
   .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   nav.main-nav{display:none;}
-  nav.main-nav ul{list-style:none;display:flex;gap:32px;margin:0;padding:0;}
-  nav.main-nav a{font-size:14.5px;font-weight:500;color:var(--slate-700);transition:color .15s;}
+  nav.main-nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;}
+  nav.main-nav a{font-size:14.5px;font-weight:500;color:var(--slate-700);transition:color .15s;white-space:nowrap;}
   nav.main-nav a:hover{color:var(--primary);}
-  .header-cta{display:none;}
-  @media(min-width:920px){nav.main-nav{display:block;} .header-cta{display:inline-flex;}}
+  .header-cta{display:none;padding:11px 20px;font-size:13.5px;gap:8px;}
+  .header-cta svg{width:16px;height:16px;}
+  .header-ctas{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .header-whatsapp{display:none;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:30px;background:#25d366;color:#fff;font-size:13.5px;font-weight:600;flex-shrink:0;white-space:nowrap;transition:background .15s,transform .15s;}
+  .header-whatsapp:hover{background:#1eb958;transform:scale(1.04);}
+  .header-whatsapp svg{width:18px;height:18px;flex-shrink:0;}
+  @media(min-width:1080px){nav.main-nav{display:block;} .header-cta{display:inline-flex;} .header-whatsapp{display:inline-flex;}}
   .mobile-menu-btn{background:none;border:none;padding:8px;color:var(--navy);cursor:pointer;}
   .mobile-menu-btn svg{width:26px;height:26px;}
-  @media(min-width:920px){.mobile-menu-btn{display:none;}}
+  @media(min-width:1080px){.mobile-menu-btn{display:none;}}
   #mobileMenu{display:none;background:var(--white);border-bottom:1px solid var(--slate-200);box-shadow:var(--shadow);}
   #mobileMenu.open{display:block;}
   #mobileMenu .container{padding:24px;display:flex;flex-direction:column;gap:20px;}
   #mobileMenu a{font-size:16px;font-weight:500;color:var(--slate-700);}
-  @media(min-width:920px){#mobileMenu{display:none !important;}}
+  @media(min-width:1080px){#mobileMenu{display:none !important;}}
 
   /* ---------- Sticky mobile contact bar ---------- */
   .sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:300;display:flex;background:var(--navy);box-shadow:0 -6px 20px rgba(0,0,0,0.2);}
@@ -140,7 +145,7 @@
   .sticky-bar a.call{background:var(--primary);}
   .sticky-bar svg{width:20px;height:20px;}
   body{padding-bottom:66px;}
-  @media(min-width:920px){.sticky-bar{display:none;} body{padding-bottom:0;}}
+  @media(min-width:1080px){.sticky-bar{display:none;} body{padding-bottom:0;}}
 
   /* ---------- Hero ---------- */
   .hero{position:relative;padding:72px 0 96px;overflow:hidden;}
@@ -164,6 +169,10 @@
   .hero-media{position:relative;max-width:480px;margin:0 auto;}
   .hero-media-glow{position:absolute;inset:-16px;background:linear-gradient(135deg,rgba(56,189,248,0.35),rgba(2,132,199,0.2));border-radius:40px;transform:rotate(3deg);z-index:0;}
   .hero-media img{position:relative;z-index:1;width:100%;border-radius:32px;box-shadow:var(--shadow);border:5px solid var(--white);object-fit:cover;aspect-ratio:4/5;}
+  /* Used when heroImageShape is "circle" in CONFIG — for a logo/badge-style hero image instead of a rectangular photo. */
+  .hero-media.circle{max-width:400px;}
+  .hero-media.circle .hero-media-glow{border-radius:50%;transform:none;inset:-14px;}
+  .hero-media.circle img{border-radius:50%;aspect-ratio:1/1;object-fit:cover;}
   .hero-float-card{position:absolute;z-index:2;left:-24px;bottom:-24px;background:var(--white);padding:18px 22px;border-radius:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;}
   @media(max-width:480px){.hero-float-card{left:8px;bottom:-18px;padding:14px 16px;}}
   .hero-float-card .icon-wrap{width:52px;height:52px;border-radius:50%;background:rgba(2,132,199,0.1);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;}
@@ -275,21 +284,37 @@
   .gallery-item.featured{grid-column:span 2;aspect-ratio:16/9;}
   @media(min-width:680px){.gallery-item.featured{aspect-ratio:21/9;}}
   a.gallery-item{cursor:pointer;}
-  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .4s ease;}
+  .gallery-item.featured img{object-position:center bottom;}
   .gallery-item:hover img{transform:scale(1.07);}
   .gallery-caption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(15,23,42,0.92) 25%,transparent);color:var(--white);font-size:12.5px;font-weight:600;padding:28px 14px 12px;display:flex;flex-direction:column;gap:5px;}
   .gallery-item.featured .gallery-caption{font-size:16px;padding:34px 20px 18px;}
   .gallery-link-tag{display:inline-flex;align-items:center;gap:4px;width:fit-content;font-size:11px;font-weight:600;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.3);padding:3px 10px;border-radius:20px;}
   .gallery-placeholder{width:100%;height:100%;background:repeating-linear-gradient(135deg,var(--navy) 0 14px,#1e293b 14px 28px);display:flex;align-items:center;justify-content:center;text-align:center;color:rgba(255,255,255,0.85);font-size:12.5px;font-weight:600;padding:16px;}
 
-  /* ---------- Reviews ---------- */
-  .reviews-grid{display:grid;grid-template-columns:1fr;gap:24px;}
-  @media(min-width:840px){.reviews-grid{grid-template-columns:repeat(3,1fr);}}
-  .review-card{background:var(--slate-50);border:1px solid var(--slate-200);padding:32px;border-radius:var(--radius);display:flex;flex-direction:column;}
+  /* ---------- Reviews carousel ---------- */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .reviews-carousel{max-width:720px;margin:0 auto;}
+  .reviews-viewport{overflow:hidden;border-radius:var(--radius);}
+  .reviews-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+  .review-card{background:var(--slate-50);border:1px solid var(--slate-200);padding:32px 28px;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;text-align:center;flex:0 0 100%;min-width:0;}
   .review-stars{display:flex;color:var(--star);gap:2px;margin-bottom:16px;}
   .review-stars svg{width:16px;height:16px;fill:currentColor;stroke:none;}
-  .review-quote{font-size:15px;flex:1;color:var(--slate-700);}
+  .review-quote{font-size:15px;flex:1;color:var(--slate-700);max-width:480px;}
   .review-name{margin-top:22px;font-family:'Outfit',sans-serif;font-weight:700;color:var(--navy);font-size:15px;}
+  @media(min-width:840px){
+    .reviews-carousel{max-width:none;}
+    .reviews-track{gap:24px;}
+    .review-card{flex:0 0 calc((100% - 48px) / 3);}
+  }
+  .carousel-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:28px;}
+  .carousel-arrow{width:40px;height:40px;border-radius:50%;background:var(--white);border:1px solid var(--slate-200);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--navy);flex-shrink:0;transition:background .15s,color .15s,border-color .15s;}
+  .carousel-arrow:hover{background:var(--primary);color:var(--white);border-color:var(--primary);}
+  .carousel-arrow svg{width:18px;height:18px;}
+  .carousel-dots{display:flex;align-items:center;gap:9px;}
+  .carousel-dot{width:9px;height:9px;border-radius:50%;background:var(--slate-200);border:none;padding:0;cursor:pointer;transition:background .15s,transform .15s;}
+  .carousel-dot:hover{background:var(--accent);}
+  .carousel-dot.active{background:var(--primary);transform:scale(1.25);}
   .reviews-cta{text-align:center;margin-top:44px;}
 
   /* ---------- Process ---------- */
@@ -423,6 +448,10 @@ const CONFIG = {
   heroHeadlineHighlight: "one repair at a time.",
   heroSubheadline: "ASE Master Technician-certified repairs and honest diagnostics from a family-run Tamuning shop. Every job reported to CARFAX, every customer treated like family.",
   heroImage: "images/technician-at-work.jpg",
+  // Set to "circle" to display heroImage as a circular badge (good for a logo/mascot
+  // graphic) instead of the default rounded-rectangle photo frame. Leave blank/remove
+  // for a normal photo like this one.
+  heroImageShape: "",
   heroFeatureCardTitle: "Precision Care",
   heroFeatureCardSubtitle: "For all makes & models",
   rating: "5.0",
@@ -490,6 +519,12 @@ const CONFIG = {
     { quote: "Ray always goes above and beyond. From doing at home visits to do diagnostics, to last minute emergencies, he and his wife came to where I was at to check what the problem was. I'm grateful for the personalized service!", name: "Marithir O." },
     { quote: "Had an emergency, needed a quick fix for my window, and although it was kind of late he gave immediate service with kindness and professionalism. I feel I was really lucky to find this type of service.", name: "HK D." },
     { quote: "Hands down the best car service we've ever experienced. Can not recommend them enough. Mitz and Ray are the nicest and most professional people. 5 stars are not enough — 10 stars out of 5.", name: "Andrew B." },
+    { quote: "Awesome customer service. Ray took pictures of the install process and was fully transparent every step of the way. He stayed late and even personally delivered my vehicle to my doorstep for convenience. Best service shop on Guam!", name: "LegendarySports" },
+    { quote: "Ray and his team are by far the definition of professionalism — willing to work around your schedule, with constant updates and honest recommendations. I always leave the shop as a satisfied customer.", name: "Jacob N." },
+    { quote: "One of the best mechanics for sure. Reliable and honest with his work, and even sends you videos and photos of what he's done with your vehicle so you see exactly what came off and on. 100% recommend!", name: "Ian B." },
+    { quote: "I appreciate the mobile service — there are times we're too caught up with life and the last thing we want is to sit at a shop for hours. These guys will go to your work, home, or wherever the car is. Honest and fast, and my vehicle never had to return to fix the same issue.", name: "John A." },
+    { quote: "The Automotive Healer was efficient and professional. They showed up on time and took care of my company's whole fleet so we could get back to work. Will definitely use them again.", name: "Shani W." },
+    { quote: "The Automotive Healer is the real deal! He came to my location and took care of the oil change and brakes on my Highlander — super convenient, professional, and quality work. Highly recommend for solid, on-site auto service!", name: "Sedrick S." },
   ],
 
   // ---- OUR PROCESS ----
@@ -578,10 +613,16 @@ const CONFIG = {
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-primary header-cta" id="headerCallBtn" href="#">
-      <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      Schedule Service
-    </a>
+    <div class="header-ctas">
+      <a class="header-whatsapp" id="headerWhatsapp" href="#" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58zM12.06 18.4a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.44-.16-.25a6.6 6.6 0 1 1 5.6 3.1z"/></svg>
+        WhatsApp
+      </a>
+      <a class="btn btn-primary header-cta" id="headerCallBtn" href="#">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Schedule Service
+      </a>
+    </div>
     <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
       <svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
@@ -594,6 +635,10 @@ const CONFIG = {
       <a href="#reviews">Reviews</a>
       <a href="#hours">Hours</a>
       <a href="#contact" class="btn btn-primary btn-block">Schedule Service</a>
+      <a href="#" id="mobileMenuWhatsapp" target="_blank" rel="noopener" class="btn btn-whatsapp btn-block">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58zM12.06 18.4a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.44-.16-.25a6.6 6.6 0 1 1 5.6 3.1z"/></svg>
+        Message on WhatsApp
+      </a>
     </div>
   </div>
 </header>
@@ -712,7 +757,21 @@ const CONFIG = {
       <h2>Trusted by Drivers Like You</h2>
       <p id="reviewsSummary"></p>
     </div>
-    <div class="reviews-grid" id="reviewsGrid"></div>
+    <div class="reviews-carousel reveal">
+      <div class="reviews-viewport">
+        <div class="reviews-track" id="reviewsGrid"></div>
+      </div>
+      <div class="carousel-controls" id="reviewControls">
+        <button class="carousel-arrow" id="reviewPrev" aria-label="Previous review" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="carousel-dots" id="reviewDots"></div>
+        <button class="carousel-arrow" id="reviewNext" aria-label="Next review" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="sr-only" aria-live="polite" id="reviewAnnouncer"></div>
+    </div>
     <div class="reviews-cta reveal">
       <a class="btn btn-outline" id="reviewsCtaBtn" href="#" target="_blank" rel="noopener">See Our Reviews on Google</a>
     </div>
@@ -1003,7 +1062,13 @@ const CONFIG = {
   setText("heroFeatureTitle", C.heroFeatureCardTitle);
   setText("heroFeatureSubtitle", C.heroFeatureCardSubtitle);
   var heroImg = document.getElementById("heroImg");
-  if(C.heroImage){ heroImg.src = C.heroImage; heroImg.alt = (C.businessName || "Auto repair shop") + " — auto repair shop in Tamuning, Guam"; }
+  if(C.heroImage){
+    heroImg.src = C.heroImage;
+    heroImg.alt = C.heroImageShape === "circle"
+      ? (C.businessName || "Business") + " logo"
+      : (C.businessName || "Auto repair shop") + " — auto repair shop in Tamuning, Guam";
+    if(C.heroImageShape === "circle"){ document.querySelector(".hero-media").classList.add("circle"); }
+  }
   else { document.querySelector(".hero-media").classList.add("hide"); }
   if(C.rating){
     var starsFull = Math.round(parseFloat(C.rating) || 5);
@@ -1148,10 +1213,10 @@ const CONFIG = {
     document.getElementById("gallery").classList.add("hide");
   }
 
-  // ---- Reviews ----
-  var reviewsGrid = document.getElementById("reviewsGrid");
+  // ---- Reviews carousel ----
+  var reviewsTrack = document.getElementById("reviewsGrid");
   if(C.reviews && C.reviews.length){
-    reviewsGrid.innerHTML = C.reviews.map(function(r){
+    reviewsTrack.innerHTML = C.reviews.map(function(r){
       return '<div class="review-card">' +
         '<div class="review-stars">' + Array(5).fill(starSvg()).join("") + '</div>' +
         '<p class="review-quote">&ldquo;' + esc(r.quote) + '&rdquo;</p>' +
@@ -1159,6 +1224,60 @@ const CONFIG = {
       '</div>';
     }).join("");
     setText("reviewsSummary", "Our greatest reward is the trust of our customers — " + (C.rating || "5.0") + " stars from " + (C.reviewCount || "many") + " Google reviews.");
+
+    var reviewCount = C.reviews.length;
+    var reviewDotsEl = document.getElementById("reviewDots");
+    var reviewControlsEl = document.getElementById("reviewControls");
+    var reviewAnnouncer = document.getElementById("reviewAnnouncer");
+    // Show 3 reviews per page on wider screens, 1 per page on mobile — matches the
+    // .review-card flex-basis breakpoint in the CSS (840px) so the math always lines up.
+    var itemsPerView = (window.matchMedia && window.matchMedia("(min-width:840px)").matches) ? 3 : 1;
+    var pageCount = Math.max(1, Math.ceil(reviewCount / itemsPerView));
+    var pageIndex = 0;
+    var reviewTimer = null;
+
+    if(pageCount > 1){
+      reviewDotsEl.innerHTML = Array(pageCount).fill(0).map(function(_, i){
+        return '<button class="carousel-dot" aria-label="Go to reviews page ' + (i + 1) + ' of ' + pageCount + '" type="button"></button>';
+      }).join("");
+      var reviewDots = reviewDotsEl.querySelectorAll(".carousel-dot");
+
+      var showPage = function(p){
+        pageIndex = (p + pageCount) % pageCount;
+        var startIdx = Math.min(pageIndex * itemsPerView, Math.max(0, reviewCount - itemsPerView));
+        var offsetPercent = (startIdx / itemsPerView) * 100;
+        reviewsTrack.style.transform = "translateX(-" + offsetPercent + "%)";
+        reviewDots.forEach(function(d, di){ d.classList.toggle("active", di === pageIndex); });
+        var visible = C.reviews.slice(startIdx, startIdx + itemsPerView);
+        if(reviewAnnouncer && visible.length){
+          reviewAnnouncer.textContent = "Showing review" + (visible.length > 1 ? "s" : "") + " " + (startIdx + 1) +
+            (visible.length > 1 ? ("–" + (startIdx + visible.length)) : "") + " of " + reviewCount + ": " +
+            visible.map(function(r){ return r.name; }).join(", ");
+        }
+      };
+      var nextPage = function(){ showPage(pageIndex + 1); };
+      var prevPage = function(){ showPage(pageIndex - 1); };
+
+      var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var startTimer = function(){ if(!prefersReducedMotion){ reviewTimer = setInterval(nextPage, 6000); } };
+      var stopTimer = function(){ if(reviewTimer){ clearInterval(reviewTimer); reviewTimer = null; } };
+      var resetTimer = function(){ stopTimer(); startTimer(); };
+
+      document.getElementById("reviewNext").addEventListener("click", function(){ nextPage(); resetTimer(); });
+      document.getElementById("reviewPrev").addEventListener("click", function(){ prevPage(); resetTimer(); });
+      reviewDots.forEach(function(d, i){ d.addEventListener("click", function(){ showPage(i); resetTimer(); }); });
+
+      var carouselEl = document.querySelector(".reviews-carousel");
+      carouselEl.addEventListener("mouseenter", stopTimer);
+      carouselEl.addEventListener("mouseleave", startTimer);
+      carouselEl.addEventListener("focusin", stopTimer);
+      carouselEl.addEventListener("focusout", startTimer);
+
+      showPage(0);
+      startTimer();
+    } else {
+      reviewControlsEl.classList.add("hide");
+    }
   } else {
     document.getElementById("reviews").classList.add("hide");
   }
@@ -1207,13 +1326,15 @@ const CONFIG = {
   if(C.whatsappNumber){
     var waUrl = "https://wa.me/" + C.whatsappNumber.replace(/\D/g, "") +
       (C.whatsappMessage ? ("?text=" + encodeURIComponent(C.whatsappMessage)) : "");
-    ["contactWhatsappCard","stickyWhatsapp"].forEach(function(id){
+    ["contactWhatsappCard","stickyWhatsapp","headerWhatsapp","mobileMenuWhatsapp"].forEach(function(id){
       var el = document.getElementById(id);
       if(el) el.href = waUrl;
     });
   } else {
-    var wc = document.getElementById("contactWhatsappCard"); if(wc) wc.classList.add("hide");
-    var wsb = document.getElementById("stickyWhatsapp"); if(wsb) wsb.classList.add("hide");
+    ["contactWhatsappCard","stickyWhatsapp","headerWhatsapp","mobileMenuWhatsapp"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.classList.add("hide");
+    });
   }
 
   // ---- FAQ ----
